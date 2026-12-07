@@ -1,4 +1,4 @@
-import { Instagram, Linkedin, Mail, MapPin, Phone, Send } from 'lucide-react';
+import { Github, Instagram, Linkedin, Mail, MapPin, Phone, Send } from 'lucide-react';
 import React, { useRef } from 'react';
 import { cn } from '../lib/utils';
 import emailjs from '@emailjs/browser';
@@ -30,7 +30,7 @@ const ContactSection = () => {
                 <p className='text-center text-foreground mb-12 max-w-2xl mx-auto'>
                     Got a project idea, need a website for your business, or looking to collaborate? Let’s connect and create something amazing!
                 </p>
-                <div className='grid gricol-1 md:grid-cols-2 gap-12'>
+                <div className='grid grid-cols-1 md:grid-cols-2 gap-12'>
                     <div className="space-y-8">
                         <h3 className='text-2xl font-semibold mb-6'>
                             Contact Information
@@ -62,10 +62,13 @@ const ContactSection = () => {
                         <div className='pt-8'>
                             <h4 className='font-medium mb-4'>Connect With Me</h4>
                             <div className='flex space-x-4 justify-center'>
-                                <a href="https://www.linkedin.com/in/vanshika-jain-96ab8b297" target='_blank' rel='noreferrer'>
+                                <a href="https://github.com/vanshika-jain3107" target='_blank' rel='noopener noreferrer' aria-label='GitHub' className='text-foreground/80 hover:text-primary transition-colors'>
+                                    <Github />
+                                </a>
+                                <a href="https://www.linkedin.com/in/vanshika-jain-96ab8b297" target='_blank' rel='noopener noreferrer' aria-label='LinkedIn' className='text-foreground/80 hover:text-primary transition-colors'>
                                     <Linkedin />
                                 </a>
-                                <a href="https://www.instagram.com/vanshika..jain._?igsh=MW40MTdhd25seXBuMA==" target='_blank' rel='noreferrer'>
+                                <a href="https://www.instagram.com/vanshika..jain._?igsh=MW40MTdhd25seXBuMA==" target='_blank' rel='noopener noreferrer' aria-label='Instagram' className='text-foreground/80 hover:text-primary transition-colors'>
                                     <Instagram />
                                 </a>
                             </div>
@@ -78,15 +81,15 @@ const ContactSection = () => {
                         <form className='space-y-6' ref={form} onSubmit={sendEmail}>
                             <div>
                                 <label htmlFor="name" className='block text-sm font-medium mb-2'>Your Name</label>
-                                <input type="text" id='name' name='user_name' required className='w-full px-4 py-3 rounded-md border border-input bg-background focus:outline-hidden focus:ring-2 focus:ring-primary' placeholder='e.g. Vanshika...' />
+                                <input type="text" id='name' name='user_name' autoComplete='name' required className='w-full px-4 py-3 rounded-md border border-input bg-background focus:outline-hidden focus:ring-2 focus:ring-primary' placeholder='e.g. Vanshika...' />
                             </div>
                             <div>
                                 <label htmlFor="email" className='block text-sm font-medium mb-2'>Your Email</label>
-                                <input type="email" id='email' name='user_email' required className='w-full px-4 py-3 rounded-md border border-input bg-background focus:outline-hidden focus:ring-2 focus:ring-primary' placeholder='e.g. john@gmail.com...' />
+                                <input type="email" id='email' name='user_email' autoComplete='email' required className='w-full px-4 py-3 rounded-md border border-input bg-background focus:outline-hidden focus:ring-2 focus:ring-primary' placeholder='e.g. john@gmail.com...' />
                             </div>
                             <div>
                                 <label htmlFor="message" className='block text-sm font-medium mb-2'>Your Message</label>
-                                <textarea id='message' name='message' required className='w-full px-4 py-3 rounded-md border border-input bg-background focus:outline-hidden focus:ring-2 focus:ring-primary resize-none ' placeholder='e.g. Hello I like to talk about...' />
+                                <textarea id='message' name='message' required className='w-full px-4 py-3 rounded-md border border-input bg-background focus:outline-hidden focus:ring-2 focus:ring-primary resize-none ' placeholder="e.g. Hello, I'd like to talk about..." />
                             </div>
                             <button type='submit' className={cn("cosmic-button w-full flex items-center justify-center gap-2")}>Send Message<Send size={16} className='m-1' /></button>
                         </form>
